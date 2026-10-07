@@ -4,7 +4,7 @@ import { Mic, MicOff, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell, SectionLabel } from "@/components/AppShell";
 import { TaskCard } from "@/components/TaskCard";
-import { organizeThoughts } from "@/server/organize.functions";
+import { organizeThoughts } from "@/lib/organize.functions";
 import { parseThoughts } from "@/lib/parser";
 import { useTasks } from "@/lib/tasks";
 import { toISODate, type DraftTask } from "@/lib/types";
