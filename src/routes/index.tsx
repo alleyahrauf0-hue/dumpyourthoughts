@@ -1,24 +1,44 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Logo, PhoneFrame } from "@/components/AppShell";
+import { useSession } from "@/lib/session";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "MindSort — Dump your thoughts. We'll sort them." },
+      { name: "description", content: "MindSort turns a messy brain dump into organized tasks with categories, priorities and due dates." },
+      { property: "og:title", content: "MindSort — Dump your thoughts. We'll sort them." },
+      { property: "og:description", content: "Turn a messy brain dump into organized, prioritized tasks." },
+    ],
+  }),
+  component: Splash,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Splash() {
+  const { ready, mode } = useSession();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!ready) return;
+    const t = setTimeout(() => {
+      const onboarded = localStorage.getItem("ms_onboarded") === "1";
+      navigate({ to: mode ? "/home" : onboarded ? "/auth" : "/onboarding", replace: true });
+    }, 1800);
+    return () => clearTimeout(t);
+  }, [ready, mode, navigate]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <PhoneFrame>
+      <div className="flex-1 flex flex-col items-center justify-center gap-5 px-8 text-center">
+        <div className="animate-rise rounded-2xl animate-pulse-glow"><Logo size="lg" /></div>
+        <div className="animate-rise" style={{ animationDelay: "150ms" }}>
+          <h1 className="font-display text-4xl font-bold tracking-tight">MindSort</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Dump your thoughts. We'll sort them.</p>
+        </div>
+        <div className="w-32 h-0.5 bg-border overflow-hidden rounded-full animate-rise" style={{ animationDelay: "300ms" }}>
+          <div className="h-full bg-primary animate-sweep" style={{ animationDuration: "1.6s" }} />
+        </div>
+      </div>
+    </PhoneFrame>
   );
 }
