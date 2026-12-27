@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { CATEGORIES, PRIORITIES, formatDue, type DraftTask } from "@/lib/types";
 
 export const dotClass = (p: string) =>
-  p === "High" ? "bg-hot glow-dot-hot" : p === "Medium" ? "bg-warn glow-dot-warn" : "bg-primary glow-dot-primary";
+  p === "High" ? "bg-hot" : p === "Medium" ? "bg-warn" : "bg-primary";
 
 const field = "w-full rounded-lg bg-background outline-1 outline-border px-2.5 py-2 text-[13px] focus:outline-primary";
 

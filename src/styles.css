@@ -32,6 +32,8 @@
   --color-ring: var(--ring);
   --color-hot: var(--hot);
   --color-warn: var(--warn);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-sage: var(--brand-sage);
   --color-panel: var(--card);
   --color-line: var(--border);
   --font-display: "Chakra Petch", sans-serif;
@@ -40,33 +42,36 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  color-scheme: light;
+  --radius: 0.875rem;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --background: oklch(0.15 0.008 260);
-  --foreground: oklch(0.93 0.008 260);
-  --card: oklch(0.19 0.01 260);
-  --card-foreground: oklch(0.93 0.008 260);
-  --popover: oklch(0.19 0.01 260);
-  --popover-foreground: oklch(0.93 0.008 260);
-  --primary: oklch(0.86 0.17 170);
-  --primary-foreground: oklch(0.15 0.008 260);
-  --secondary: oklch(0.23 0.012 260);
-  --secondary-foreground: oklch(0.93 0.008 260);
-  --muted: oklch(0.23 0.012 260);
-  --muted-foreground: oklch(0.63 0.02 260);
-  --accent: oklch(0.23 0.012 260);
-  --accent-foreground: oklch(0.93 0.008 260);
-  --destructive: oklch(0.68 0.21 15);
-  --destructive-foreground: oklch(0.15 0.008 260);
-  --hot: oklch(0.68 0.21 15);
-  --warn: oklch(0.86 0.14 85);
-  --border: oklch(0.25 0.015 260);
-  --input: oklch(0.25 0.015 260);
-  --ring: oklch(0.86 0.17 170);
+  --background: oklch(0.979 0.003 264.5);
+  --foreground: oklch(0.339 0.027 261.6);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.339 0.027 261.6);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.339 0.027 261.6);
+  --primary: oklch(0.350 0.061 258);
+  --primary-foreground: oklch(1 0 0);
+  --brand-secondary: oklch(0.607 0.064 251.9);
+  --brand-sage: oklch(0.712 0.034 158);
+  --secondary: oklch(0.952 0.012 252);
+  --secondary-foreground: oklch(0.339 0.027 261.6);
+  --muted: oklch(0.958 0.006 258);
+  --muted-foreground: oklch(0.610 0.022 257.5);
+  --accent: oklch(0.952 0.018 158);
+  --accent-foreground: oklch(0.339 0.027 261.6);
+  --destructive: oklch(0.554 0.108 24.8);
+  --destructive-foreground: oklch(1 0 0);
+  --hot: oklch(0.554 0.108 24.8);
+  --warn: oklch(0.613 0.101 80.8);
+  --border: oklch(0.933 0.009 258.3);
+  --input: oklch(0.933 0.009 258.3);
+  --ring: oklch(0.607 0.064 251.9);
 }
 
-html[data-accent="amber"] { --primary: oklch(0.86 0.14 85); --ring: oklch(0.86 0.14 85); }
-html[data-accent="coral"] { --primary: oklch(0.75 0.16 30); --ring: oklch(0.75 0.16 30); }
+html[data-accent="blue"] { --primary: var(--brand-secondary); --ring: var(--brand-secondary); }
+html[data-accent="sage"] { --primary: oklch(0.53 0.055 158); --ring: oklch(0.53 0.055 158); }
 
 @layer base {
   * { border-color: var(--color-border); }
@@ -74,21 +79,11 @@ html[data-accent="coral"] { --primary: oklch(0.75 0.16 30); --ring: oklch(0.75 0
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
+    font-smoothing: antialiased;
   }
 }
 
-@utility grid-bg {
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 36px 36px;
-  background-position: center;
-}
-@utility glow-primary { box-shadow: 0 0 22px var(--primary); }
-@utility glow-dot-hot { box-shadow: 0 0 10px var(--hot); }
-@utility glow-dot-warn { box-shadow: 0 0 10px var(--warn); }
-@utility glow-dot-primary { box-shadow: 0 0 10px var(--primary); }
+@utility shadow-soft { box-shadow: 0 16px 40px -24px color-mix(in oklab, var(--foreground) 18%, transparent); }
 @utility mono-label {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -96,10 +91,12 @@ html[data-accent="coral"] { --primary: oklch(0.75 0.16 30); --ring: oklch(0.75 0
   letter-spacing: 0.2em;
   color: var(--muted-foreground);
 }
-@utility animate-rise { animation: rise 0.5s var(--ease) both; }
+@utility animate-rise { animation: rise 0.25s var(--ease) both; }
 @utility animate-sweep { animation: sweep 0.7s var(--ease) both; }
-@utility animate-pulse-glow { animation: pulseGlow 1.6s ease-in-out infinite; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 8px var(--primary); } 50% { box-shadow: 0 0 28px var(--primary); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

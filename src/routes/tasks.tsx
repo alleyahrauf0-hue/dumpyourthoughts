@@ -10,10 +10,12 @@ import { toISODate } from "@/lib/types";
 export const Route = createFileRoute("/tasks")({
   head: () => ({
     meta: [
-      { title: "My Tasks — MindSort" },
+      { title: "My Tasks — Mindora" },
       { name: "description", content: "All your sorted tasks with filters, search, editing and completion." },
-      { property: "og:title", content: "My Tasks — MindSort" },
+      { property: "og:title", content: "My Tasks — Mindora" },
       { property: "og:description", content: "Filter, search and complete your tasks." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TasksPage,

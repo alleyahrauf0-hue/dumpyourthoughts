@@ -12,10 +12,12 @@ import { toISODate, type DraftTask } from "@/lib/types";
 export const Route = createFileRoute("/dump")({
   head: () => ({
     meta: [
-      { title: "Brain Dump — MindSort" },
-      { name: "description", content: "Type or speak what's on your mind and MindSort splits it into organized tasks." },
-      { property: "og:title", content: "Brain Dump — MindSort" },
+      { title: "Thoughts — Mindora" },
+      { name: "description", content: "Type or speak what's on your mind and Mindora sorts it into organized tasks." },
+      { property: "og:title", content: "Thoughts — Mindora" },
       { property: "og:description", content: "One messy sentence in, sorted tasks out." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: DumpPage,
@@ -144,7 +146,7 @@ function DumpPage() {
           </div>
         </div>
         {listening && <div className="mt-2 mono-label !text-hot">● listening…</div>}
-        <button onClick={organize} disabled={busy} className="mt-5 w-full rounded-2xl bg-primary text-primary-foreground font-display font-semibold py-4 flex items-center justify-center gap-2 glow-primary disabled:opacity-70">
+        <button onClick={organize} disabled={busy} className="mt-5 w-full rounded-2xl bg-primary text-primary-foreground font-display font-semibold py-4 flex items-center justify-center gap-2 disabled:opacity-70">
           <Sparkles className={`size-4 ${busy ? "animate-spin" : ""}`} />
           {busy ? "Sorting your thoughts…" : "Organize my thoughts"}
         </button>

@@ -8,10 +8,12 @@ import { toISODate } from "@/lib/types";
 export const Route = createFileRoute("/home")({
   head: () => ({
     meta: [
-      { title: "Home — MindSort" },
-      { name: "description", content: "Your MindSort dashboard: today's tasks, progress and a one-tap brain dump." },
-      { property: "og:title", content: "Home — MindSort" },
+      { title: "Home — Mindora" },
+      { name: "description", content: "Your Mindora dashboard: today's tasks, progress, and a one-tap thought dump." },
+      { property: "og:title", content: "Home — Mindora" },
       { property: "og:description", content: "Today's tasks and quick stats at a glance." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: HomePage,
@@ -38,12 +40,12 @@ function HomePage() {
       <div className="px-5 pb-5 animate-rise">
         <div className="mono-label mb-1.5">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</div>
         <h1 className="font-display text-[26px] font-bold leading-[1.05] tracking-tight">{greeting()}, {displayName}.</h1>
-        <p className="mt-2 text-[13px] text-muted-foreground max-w-[34ch]">Pour every loose thought into the dump. MindSort files each one into a labeled tray.</p>
+        <p className="mt-2 text-[13px] text-muted-foreground max-w-[42ch]">Pour every loose thought into your inbox. Mindora helps turn each one into a clear next step.</p>
       </div>
 
       <div className="px-5">
         <Link to="/dump" className="w-full rounded-2xl bg-primary/10 outline-1 outline-primary/50 py-4 px-4 flex items-center gap-3 hover:bg-primary/15 transition-[background] duration-200">
-          <span className="size-11 shrink-0 rounded-lg bg-primary grid place-items-center font-display font-bold text-primary-foreground text-xl glow-primary">+</span>
+          <span className="size-11 shrink-0 rounded-lg bg-primary grid place-items-center font-display font-bold text-primary-foreground text-xl">+</span>
           <span className="min-w-0">
             <span className="block font-display font-semibold text-[16px] tracking-tight text-primary">Brain dump</span>
             <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground mt-0.5">type or speak · auto-sorted</span>

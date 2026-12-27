@@ -9,10 +9,12 @@ import { useSession } from "@/lib/session";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — MindSort" },
-      { name: "description", content: "Log in or create your MindSort account, or continue as a guest." },
-      { property: "og:title", content: "Sign in — MindSort" },
-      { property: "og:description", content: "Log in to sort your thoughts into tasks." },
+      { title: "Sign in — Mindora" },
+      { name: "description", content: "Log in or create your Mindora account, or continue as a guest." },
+      { property: "og:title", content: "Sign in — Mindora" },
+      { property: "og:description", content: "Log in to organize your thoughts and tasks with Mindora." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
@@ -23,7 +25,7 @@ const schema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters").max(72),
 });
 
-const field = "w-full rounded-xl bg-background outline-1 outline-border px-4 py-3 text-[14px] focus:outline-primary placeholder:text-muted-foreground";
+const field = "w-full rounded-xl border border-input bg-background px-4 py-3 text-[14px] focus:outline-2 focus:outline-primary placeholder:text-muted-foreground";
 
 function AuthPage() {
   const [tab, setTab] = useState<"login" | "signup">("login");
@@ -56,12 +58,12 @@ function AuthPage() {
 
   return (
     <PhoneFrame>
-      <div className="h-1 w-full bg-primary/80 animate-sweep" />
-      <div className="flex-1 flex flex-col px-6 pt-12 pb-8">
+      <div className="w-full max-w-md self-center flex-1 flex flex-col px-6 pt-12 pb-8">
         <div className="animate-rise">
           <Logo size="lg" />
+          <div className="mono-label !text-primary mt-5">Mindora</div>
           <h1 className="mt-6 font-display text-[28px] font-bold leading-[1.05] tracking-tight">Empty the bag.<br />Sort the mess.</h1>
-          <p className="mt-2 text-[13px] text-muted-foreground">Dump your thoughts. We'll sort them.</p>
+          <p className="mt-2 text-[13px] text-muted-foreground">Thoughts to clear next steps.</p>
         </div>
 
         {sent ? (

@@ -10,19 +10,21 @@ import { CATEGORIES, formatDue } from "@/lib/types";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Profile & Settings — MindSort" },
-      { name: "description", content: "Manage your MindSort profile, notifications, theme, categories and history." },
-      { property: "og:title", content: "Profile & Settings — MindSort" },
-      { property: "og:description", content: "Your MindSort account and preferences." },
+      { title: "Profile & Settings — Mindora" },
+      { name: "description", content: "Manage your Mindora profile, notifications, theme, categories and history." },
+      { property: "og:title", content: "Profile & Settings — Mindora" },
+      { property: "og:description", content: "Your Mindora account and preferences." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProfilePage,
 });
 
 const ACCENTS = [
-  { id: "neon", label: "Neon", cls: "bg-[oklch(0.86_0.17_170)]" },
-  { id: "amber", label: "Amber", cls: "bg-warn" },
-  { id: "coral", label: "Coral", cls: "bg-[oklch(0.75_0.16_30)]" },
+  { id: "navy", label: "Navy", cls: "bg-primary" },
+  { id: "blue", label: "Muted blue", cls: "bg-brand-secondary" },
+  { id: "sage", label: "Sage", cls: "bg-brand-sage" },
 ];
 
 function ProfilePage() {
@@ -31,11 +33,17 @@ function ProfilePage() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [notif, setNotif] = useState(false);
-  const [accent, setAccent] = useState("neon");
+  const [accent, setAccent] = useState("navy");
 
   useEffect(() => {
     setNotif(localStorage.getItem("ms_notif") === "1");
-    setAccent(localStorage.getItem("ms_accent") ?? "neon");
+    const storedAccent = localStorage.getItem("ms_accent");
+    const legacyAccent: Record<string, string> = { neon: "navy", amber: "blue", coral: "sage" };
+    const nextAccent = storedAccent ? legacyAccent[storedAccent] ?? storedAccent : "navy";
+    setAccent(nextAccent);
+    if (storedAccent && storedAccent !== nextAccent) localStorage.setItem("ms_accent", nextAccent);
+    if (nextAccent === "navy") delete document.documentElement.dataset.accent;
+    else if (nextAccent === "blue" || nextAccent === "sage") document.documentElement.dataset.accent = nextAccent;
   }, []);
 
   const toggleNotif = async () => {
@@ -52,7 +60,7 @@ function ProfilePage() {
   const pickAccent = (id: string) => {
     setAccent(id);
     localStorage.setItem("ms_accent", id);
-    if (id === "neon") delete document.documentElement.dataset.accent;
+    if (id === "navy") delete document.documentElement.dataset.accent;
     else document.documentElement.dataset.accent = id;
   };
 

@@ -9,10 +9,12 @@ import { toISODate } from "@/lib/types";
 export const Route = createFileRoute("/calendar")({
   head: () => ({
     meta: [
-      { title: "Calendar — MindSort" },
-      { name: "description", content: "See your MindSort tasks laid out by due date." },
-      { property: "og:title", content: "Calendar — MindSort" },
+      { title: "Calendar — Mindora" },
+      { name: "description", content: "See your Mindora tasks laid out by due date." },
+      { property: "og:title", content: "Calendar — Mindora" },
       { property: "og:description", content: "Your tasks on a month calendar." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CalendarPage,

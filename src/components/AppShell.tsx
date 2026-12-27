@@ -5,8 +5,8 @@ import { useSession } from "@/lib/session";
 
 export function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen grid-bg bg-background flex justify-center sm:items-center sm:p-6">
-      <div className="relative w-full max-w-[430px] min-h-screen sm:min-h-[860px] sm:max-h-[920px] sm:rounded-[28px] bg-card outline-1 outline-border overflow-hidden flex flex-col shadow-2xl">
+    <div className="min-h-dvh bg-background flex justify-center md:p-6">
+      <div className="relative w-full max-w-[1200px] min-h-dvh md:min-h-[calc(100dvh_-_3rem)] md:rounded-3xl bg-card md:border md:border-border overflow-hidden flex flex-col shadow-soft">
         {children}
       </div>
     </div>
@@ -15,17 +15,15 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
 
 export function Logo({ size = "sm" }: { size?: "sm" | "lg" }) {
   const box = size === "lg" ? "size-20 text-4xl rounded-2xl" : "size-7 text-sm rounded-md";
-  return (
-    <div className={`${box} bg-primary/15 outline-1 outline-primary/40 grid place-items-center font-display font-bold text-primary`}>M</div>
-  );
+  return <div aria-hidden="true" className={`${box} bg-primary/10 outline-1 outline-primary/20 grid place-items-center font-display font-bold text-primary`}>M</div>;
 }
 
 const NAV = [
-  { to: "/home", label: "home", Icon: Home },
-  { to: "/dump", label: "dump", Icon: PenLine },
-  { to: "/tasks", label: "tasks", Icon: ListChecks },
-  { to: "/calendar", label: "cal", Icon: CalendarDays },
-  { to: "/profile", label: "you", Icon: User },
+  { to: "/home", label: "home", title: "Dashboard", Icon: Home },
+  { to: "/dump", label: "dump", title: "Thoughts", Icon: PenLine },
+  { to: "/tasks", label: "tasks", title: "Tasks", Icon: ListChecks },
+  { to: "/calendar", label: "cal", title: "Calendar", Icon: CalendarDays },
+  { to: "/profile", label: "you", title: "Profile", Icon: User },
 ] as const;
 
 export function AppShell({ children, subtitle }: { children: ReactNode; subtitle?: string }) {
@@ -40,22 +38,29 @@ export function AppShell({ children, subtitle }: { children: ReactNode; subtitle
 
   return (
     <PhoneFrame>
-      <div className="h-1 w-full bg-primary/80 animate-sweep" />
-      <div className="px-5 pt-4 pb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <header className="px-5 py-4 flex items-center justify-between gap-4 border-b border-border/70">
+        <div className="flex min-w-0 items-center gap-2">
           <Logo />
-          <div className="leading-none">
-            <div className="font-display font-semibold text-[15px] tracking-tight">MindSort</div>
-            <div className="mono-label !text-[9px] mt-1">{subtitle ?? "dump · sort · do"}</div>
+          <div className="min-w-0 leading-none">
+            <div className="font-display font-semibold text-[16px] tracking-tight">Mindora</div>
+            <div className="mono-label !text-[9px] mt-1 truncate">{subtitle ?? "thoughts · tasks · focus"}</div>
           </div>
         </div>
-        <div className="mono-label !text-[9px]">{stamp}</div>
-      </div>
-      <main className="flex-1 overflow-y-auto pb-24">{ready && mode ? children : null}</main>
-      <nav className="absolute bottom-0 inset-x-0 border-t border-border bg-card/95 backdrop-blur grid grid-cols-5 px-2 py-2.5">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
+          {NAV.map(({ to, title, Icon }) => (
+            <Link key={to} to={to} className="group flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground" activeProps={{ className: "is-active bg-primary/5 text-primary" }}>
+              <Icon className="size-4" />
+              <span>{title}</span>
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden sm:block shrink-0 mono-label !text-[9px]">{stamp}</div>
+      </header>
+      <main className="mx-auto w-full max-w-4xl flex-1 overflow-y-auto pb-24 lg:pb-8">{ready && mode ? children : null}</main>
+      <nav aria-label="Main navigation" className="absolute bottom-0 inset-x-0 border-t border-border bg-card/95 backdrop-blur grid grid-cols-5 px-2 py-2.5 lg:hidden">
         {NAV.map(({ to, label, Icon }) => (
           <Link key={to} to={to} className="group flex flex-col items-center gap-1 text-muted-foreground" activeProps={{ className: "is-active text-primary" }}>
-            <div className="size-7 rounded-[6px] outline-1 outline-border grid place-items-center group-[.is-active]:outline-primary group-[.is-active]:bg-primary/15">
+            <div className="size-7 rounded-lg border border-border grid place-items-center group-[.is-active]:border-primary/30 group-[.is-active]:bg-primary/5">
               <Icon className="size-3.5" />
             </div>
             <span className="font-mono text-[8px] uppercase tracking-[0.12em]">{label}</span>

@@ -57,9 +57,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#0a0c10" },
-      { title: "MindSort — Dump your thoughts. We'll sort them." },
-      { name: "description", content: "Turn messy thoughts into organized, prioritized tasks." },
+      { name: "theme-color", content: "#F7F8FA" },
+      { title: "Mindora — Smart Productivity & Thought Management App" },
+      { name: "description", content: "Mindora helps you capture thoughts, organize tasks, and make progress with a clear, calm workflow." },
+      { property: "og:title", content: "Mindora — Smart Productivity & Thought Management App" },
+      { property: "og:description", content: "Capture thoughts, organize tasks, and make progress with Mindora." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -69,7 +71,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -100,7 +102,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
         <Outlet />
-        <Toaster theme="dark" position="top-center" />
+        <Toaster theme="light" position="top-center" />
       </SessionProvider>
     </QueryClientProvider>
   );
